@@ -1,0 +1,620 @@
+/*
+Theme Name:     Ropa Deportiva CL Child
+Theme URI:      https://github.com/HectorRiquelme/ropa-deportiva-cl
+Description:    Child theme de Storefront para tienda de ropa deportiva chilena. Incluye selector de talla/color con preview visual, badge de envio gratis, checkout simplificado con campos chilenos (RUT, comuna, region), seguimiento de pedidos y footer con medios de pago locales (WebPay, Khipu).
+Author:         Hector Riquelme
+Author URI:     https://github.com/HectorRiquelme
+Template:       storefront
+Version:        1.0.0
+License:        GNU General Public License v2 or later
+License URI:    http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:    ropa-deportiva-cl
+Tags:           e-commerce, woocommerce, chile, sportswear, responsive, mobile-first
+*/
+
+/* =========================================================
+   Variables y reset base - Mobile first
+   ========================================================= */
+:root {
+    --rdcl-primary: #e63946;
+    --rdcl-secondary: #1d3557;
+    --rdcl-accent: #f1c40f;
+    --rdcl-dark: #0b1320;
+    --rdcl-light: #f1faee;
+    --rdcl-gray: #6c757d;
+    --rdcl-border: #e0e0e0;
+    --rdcl-success: #2ecc71;
+    --rdcl-font: 'Helvetica Neue', Arial, sans-serif;
+    --rdcl-radius: 6px;
+    --rdcl-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; }
+
+body.rdcl-theme {
+    font-family: var(--rdcl-font);
+    color: var(--rdcl-dark);
+    background: #fff;
+    line-height: 1.5;
+    margin: 0;
+}
+
+a { color: var(--rdcl-primary); text-decoration: none; }
+a:hover { color: var(--rdcl-secondary); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.rdcl-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.rdcl-header {
+    background: var(--rdcl-dark);
+    color: #fff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.rdcl-header .rdcl-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.rdcl-logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 1px;
+}
+.rdcl-logo span { color: var(--rdcl-primary); }
+
+.rdcl-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.rdcl-nav a { color: #fff; font-size: 0.95rem; }
+.rdcl-nav a:hover { color: var(--rdcl-primary); }
+
+.rdcl-cart-link {
+    color: #fff;
+    background: var(--rdcl-primary);
+    padding: 8px 14px;
+    border-radius: var(--rdcl-radius);
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   Badge envio gratis
+   ========================================================= */
+.rdcl-envio-gratis-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rdcl-success), #27ae60);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 8px 0;
+    box-shadow: var(--rdcl-shadow);
+}
+.rdcl-envio-gratis-badge::before {
+    content: "\1F69A";
+    margin-right: 4px;
+}
+
+/* =========================================================
+   Producto loop - mobile first
+   ========================================================= */
+.rdcl-products-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 0;
+}
+@media (min-width: 576px) {
+    .rdcl-products-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+    .rdcl-products-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.rdcl-product-card {
+    background: #fff;
+    border: 1px solid var(--rdcl-border);
+    border-radius: var(--rdcl-radius);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.rdcl-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+}
+.rdcl-product-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+
+.rdcl-product-info { padding: 14px; }
+.rdcl-product-info h3 {
+    font-size: 1rem;
+    margin: 0 0 6px;
+    color: var(--rdcl-dark);
+}
+.rdcl-product-price {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--rdcl-primary);
+    margin: 6px 0;
+}
+.rdcl-product-price del { color: #999; font-weight: normal; margin-right: 6px; font-size: 0.9rem; }
+
+/* =========================================================
+   Pagina de producto - selector talla/color
+   ========================================================= */
+.rdcl-single-product {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 30px 0;
+}
+@media (min-width: 768px) {
+    .rdcl-single-product { grid-template-columns: 1fr 1fr; }
+}
+
+.rdcl-product-gallery img { border-radius: var(--rdcl-radius); }
+.rdcl-product-summary h1 { font-size: 1.8rem; margin: 0 0 10px; }
+
+.rdcl-price-big {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--rdcl-primary);
+    margin: 10px 0;
+}
+
+.rdcl-selector-label {
+    display: block;
+    font-weight: bold;
+    margin: 20px 0 10px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Selector talla */
+.rdcl-size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.rdcl-size-option {
+    min-width: 50px;
+    height: 50px;
+    border: 2px solid var(--rdcl-border);
+    background: #fff;
+    border-radius: var(--rdcl-radius);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rdcl-size-option:hover { border-color: var(--rdcl-secondary); }
+.rdcl-size-option.selected {
+    border-color: var(--rdcl-primary);
+    background: var(--rdcl-primary);
+    color: #fff;
+}
+.rdcl-size-option.unavailable {
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* Selector color con preview */
+.rdcl-color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.rdcl-color-option {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--rdcl-border);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s;
+}
+.rdcl-color-option:hover { transform: scale(1.1); }
+.rdcl-color-option.selected { box-shadow: 0 0 0 2px var(--rdcl-primary); }
+.rdcl-color-option.selected::after {
+    content: "\2713";
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    text-shadow: 0 0 3px rgba(0,0,0,0.5);
+}
+.rdcl-color-label {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--rdcl-gray);
+}
+
+.rdcl-add-to-cart {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px 24px;
+    background: var(--rdcl-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--rdcl-radius);
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.rdcl-add-to-cart:hover { background: #c62838; }
+
+/* =========================================================
+   Slider productos relacionados
+   ========================================================= */
+.rdcl-related-products {
+    padding: 40px 0;
+    border-top: 1px solid var(--rdcl-border);
+    margin-top: 40px;
+}
+.rdcl-related-products h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+}
+.rdcl-slider-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+.rdcl-slider-track {
+    display: flex;
+    gap: 15px;
+    transition: transform 0.4s ease;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+}
+.rdcl-slider-track::-webkit-scrollbar { height: 6px; }
+.rdcl-slider-track::-webkit-scrollbar-thumb { background: var(--rdcl-border); border-radius: 3px; }
+
+.rdcl-slider-track .rdcl-product-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+}
+@media (min-width: 576px) {
+    .rdcl-slider-track .rdcl-product-card { flex: 0 0 45%; }
+}
+@media (min-width: 992px) {
+    .rdcl-slider-track .rdcl-product-card { flex: 0 0 23%; }
+}
+
+.rdcl-slider-btn {
+    position: absolute;
+    top: 40%;
+    width: 42px;
+    height: 42px;
+    background: var(--rdcl-dark);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: none;
+    z-index: 2;
+}
+@media (min-width: 768px) { .rdcl-slider-btn { display: block; } }
+.rdcl-slider-btn.prev { left: 5px; }
+.rdcl-slider-btn.next { right: 5px; }
+.rdcl-slider-btn:hover { background: var(--rdcl-primary); }
+
+/* =========================================================
+   Checkout simplificado en 1 paso
+   ========================================================= */
+.rdcl-checkout-page {
+    padding: 30px 0;
+}
+.rdcl-checkout-page h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+.rdcl-checkout-page .rdcl-sub {
+    text-align: center;
+    color: var(--rdcl-gray);
+    margin-bottom: 30px;
+}
+
+.rdcl-checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+@media (min-width: 992px) {
+    .rdcl-checkout-grid { grid-template-columns: 2fr 1fr; }
+}
+
+.rdcl-checkout-form {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: var(--rdcl-radius);
+}
+.rdcl-checkout-form h2 {
+    font-size: 1.2rem;
+    margin: 0 0 20px;
+    border-bottom: 2px solid var(--rdcl-primary);
+    padding-bottom: 8px;
+}
+
+.rdcl-form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+@media (min-width: 576px) {
+    .rdcl-form-row.two-cols { grid-template-columns: 1fr 1fr; }
+}
+
+.rdcl-form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+.rdcl-form-group input,
+.rdcl-form-group select,
+.rdcl-form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--rdcl-border);
+    border-radius: var(--rdcl-radius);
+    font-size: 1rem;
+    background: #fff;
+}
+.rdcl-form-group input:focus,
+.rdcl-form-group select:focus {
+    outline: none;
+    border-color: var(--rdcl-primary);
+}
+.rdcl-form-group .rdcl-error {
+    color: var(--rdcl-primary);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: none;
+}
+.rdcl-form-group.has-error input,
+.rdcl-form-group.has-error select { border-color: var(--rdcl-primary); }
+.rdcl-form-group.has-error .rdcl-error { display: block; }
+
+.rdcl-checkout-summary {
+    background: var(--rdcl-dark);
+    color: #fff;
+    padding: 25px;
+    border-radius: var(--rdcl-radius);
+    height: fit-content;
+}
+.rdcl-checkout-summary h2 {
+    font-size: 1.2rem;
+    margin: 0 0 20px;
+    border-bottom: 2px solid var(--rdcl-primary);
+    padding-bottom: 8px;
+}
+.rdcl-summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.95rem;
+}
+.rdcl-summary-row.total {
+    border-top: 1px solid #444;
+    margin-top: 10px;
+    padding-top: 14px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--rdcl-accent);
+}
+
+.rdcl-btn-pagar {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--rdcl-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--rdcl-radius);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+.rdcl-btn-pagar:hover { background: #c62838; }
+
+/* =========================================================
+   Seguimiento de pedido
+   ========================================================= */
+.rdcl-tracking-page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 15px;
+}
+.rdcl-tracking-page h1 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+.rdcl-tracking-page .rdcl-sub {
+    text-align: center;
+    color: var(--rdcl-gray);
+    margin-bottom: 30px;
+}
+.rdcl-tracking-form {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: var(--rdcl-radius);
+    margin-bottom: 25px;
+}
+.rdcl-tracking-result {
+    background: #fff;
+    border: 1px solid var(--rdcl-border);
+    padding: 25px;
+    border-radius: var(--rdcl-radius);
+}
+.rdcl-tracking-steps {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+    position: relative;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.rdcl-tracking-steps::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 5%;
+    right: 5%;
+    height: 3px;
+    background: var(--rdcl-border);
+    z-index: 0;
+}
+.rdcl-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    min-width: 70px;
+}
+.rdcl-step .dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--rdcl-border);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    font-weight: bold;
+}
+.rdcl-step.done .dot { background: var(--rdcl-success); }
+.rdcl-step.current .dot { background: var(--rdcl-primary); }
+.rdcl-step small { font-size: 0.75rem; display: block; color: var(--rdcl-gray); }
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.rdcl-footer {
+    background: var(--rdcl-dark);
+    color: #fff;
+    padding: 40px 0 20px;
+    margin-top: 50px;
+}
+.rdcl-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #2c3e50;
+}
+@media (min-width: 768px) {
+    .rdcl-footer-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.rdcl-footer h4 {
+    font-size: 1rem;
+    color: var(--rdcl-accent);
+    margin: 0 0 15px;
+    text-transform: uppercase;
+}
+.rdcl-footer p, .rdcl-footer a {
+    color: #ccc;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+.rdcl-footer a:hover { color: var(--rdcl-primary); }
+.rdcl-footer ul { list-style: none; padding: 0; margin: 0; }
+
+.rdcl-social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+.rdcl-social-icons a {
+    width: 36px;
+    height: 36px;
+    background: #2c3e50;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+.rdcl-social-icons a:hover { background: var(--rdcl-primary); }
+
+.rdcl-payment-logos {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
+}
+.rdcl-payment-logo {
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 4px;
+    color: var(--rdcl-dark);
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+.rdcl-payment-logo.webpay { color: #e30613; }
+.rdcl-payment-logo.khipu { color: #0b7be4; }
+
+.rdcl-footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* =========================================================
+   Utilidades
+   ========================================================= */
+.rdcl-text-center { text-align: center; }
+.rdcl-mt-20 { margin-top: 20px; }
+.rdcl-mb-20 { margin-bottom: 20px; }
+
+/* WooCommerce integration fixes */
+.woocommerce ul.products li.product .rdcl-envio-gratis-badge {
+    position: relative;
+    display: block;
+    width: fit-content;
+}

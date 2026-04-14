@@ -1,0 +1,179 @@
+{
+  "categorias": [
+    {
+      "slug": "poleras",
+      "name": "Poleras Deportivas",
+      "description": "Poleras tecnicas para entrenamiento y running."
+    },
+    {
+      "slug": "pantalones",
+      "name": "Pantalones y Shorts",
+      "description": "Pantalones de buzo, calzas y shorts deportivos."
+    },
+    {
+      "slug": "zapatillas",
+      "name": "Zapatillas",
+      "description": "Zapatillas para running, training y lifestyle."
+    },
+    {
+      "slug": "accesorios",
+      "name": "Accesorios",
+      "description": "Mochilas, gorros, guantes y accesorios deportivos."
+    },
+    {
+      "slug": "mujer",
+      "name": "Coleccion Mujer",
+      "description": "Ropa deportiva exclusiva para mujer."
+    }
+  ],
+  "productos": [
+    {
+      "sku": "RDCL-POL-001",
+      "nombre": "Polera Tecnica Running Pro",
+      "descripcion": "Polera tecnica de alto rendimiento fabricada en tejido Dri-Fit con tecnologia de absorcion de humedad. Ideal para running, entrenamiento en gimnasio y deportes outdoor. Costuras reforzadas y cuello redondo comodo.",
+      "descripcion_corta": "Polera tecnica con tejido Dri-Fit ultraliviano.",
+      "precio": 19990,
+      "precio_oferta": 15990,
+      "stock": 150,
+      "categoria": "poleras",
+      "tallas": ["S", "M", "L", "XL", "XXL"],
+      "colores": ["negro", "blanco", "rojo", "azul"],
+      "imagen_url": "https://via.placeholder.com/800x800/e63946/ffffff?text=Polera+Running+Pro"
+    },
+    {
+      "sku": "RDCL-POL-002",
+      "nombre": "Polera Manga Larga Termica",
+      "descripcion": "Polera de manga larga termica con cuello alto para entrenamiento en invierno. Mantiene el calor corporal sin sacrificar la transpirabilidad.",
+      "descripcion_corta": "Manga larga termica para entrenar en invierno.",
+      "precio": 24990,
+      "stock": 80,
+      "categoria": "poleras",
+      "tallas": ["S", "M", "L", "XL"],
+      "colores": ["negro", "gris", "azul"],
+      "imagen_url": "https://via.placeholder.com/800x800/1d3557/ffffff?text=Polera+Termica"
+    },
+    {
+      "sku": "RDCL-PAN-001",
+      "nombre": "Pantalon Buzo Slim Fit",
+      "descripcion": "Pantalon de buzo con corte slim fit y bolsillos con cierre. Tela elasticada de algodon y poliester para comodidad maxima. Ideal para entrenar y usar en el dia a dia.",
+      "descripcion_corta": "Buzo slim fit con bolsillos con cierre.",
+      "precio": 29990,
+      "stock": 200,
+      "categoria": "pantalones",
+      "tallas": ["S", "M", "L", "XL", "XXL"],
+      "colores": ["negro", "gris", "azul"],
+      "imagen_url": "https://via.placeholder.com/800x800/111111/ffffff?text=Buzo+Slim+Fit"
+    },
+    {
+      "sku": "RDCL-PAN-002",
+      "nombre": "Short Running Ultralight",
+      "descripcion": "Short de running ultraliviano con malla interior y bolsillo impermeable. Perfecto para carreras de 5K a maraton.",
+      "descripcion_corta": "Short ultraliviano con malla interior.",
+      "precio": 17990,
+      "precio_oferta": 13990,
+      "stock": 120,
+      "categoria": "pantalones",
+      "tallas": ["S", "M", "L", "XL"],
+      "colores": ["negro", "rojo", "verde"],
+      "imagen_url": "https://via.placeholder.com/800x800/16a34a/ffffff?text=Short+Running"
+    },
+    {
+      "sku": "RDCL-PAN-003",
+      "nombre": "Calza Larga Mujer Flex",
+      "descripcion": "Calza larga de cintura alta con tecnologia Flex que se ajusta a tu cuerpo sin marcar. Incluye bolsillo lateral para celular.",
+      "descripcion_corta": "Calza larga flex con bolsillo lateral.",
+      "precio": 22990,
+      "stock": 180,
+      "categoria": "mujer",
+      "tallas": ["S", "M", "L", "XL"],
+      "colores": ["negro", "gris", "rojo"],
+      "imagen_url": "https://via.placeholder.com/800x800/e63946/ffffff?text=Calza+Flex"
+    },
+    {
+      "sku": "RDCL-ZAP-001",
+      "nombre": "Zapatilla Running Cloud Boost",
+      "descripcion": "Zapatilla de running con amortiguacion Cloud Boost que reduce el impacto en cada pisada. Upper de malla transpirable y suela de goma de alta duracion.",
+      "descripcion_corta": "Running con amortiguacion Cloud Boost.",
+      "precio": 69990,
+      "precio_oferta": 54990,
+      "stock": 60,
+      "categoria": "zapatillas",
+      "tallas": ["S", "M", "L", "XL"],
+      "colores": ["negro", "blanco", "azul"],
+      "imagen_url": "https://via.placeholder.com/800x800/1d4ed8/ffffff?text=Cloud+Boost"
+    },
+    {
+      "sku": "RDCL-ZAP-002",
+      "nombre": "Zapatilla Training CrossFit",
+      "descripcion": "Zapatilla diseñada para CrossFit y entrenamiento funcional. Suela plana estable para levantamiento de peso y malla reforzada en el empeine.",
+      "descripcion_corta": "Training de alto rendimiento para CrossFit.",
+      "precio": 79990,
+      "stock": 45,
+      "categoria": "zapatillas",
+      "tallas": ["S", "M", "L", "XL"],
+      "colores": ["negro", "gris", "amarillo"],
+      "imagen_url": "https://via.placeholder.com/800x800/facc15/111111?text=CrossFit+Pro"
+    },
+    {
+      "sku": "RDCL-ACC-001",
+      "nombre": "Mochila Deportiva 25L",
+      "descripcion": "Mochila de 25 litros con compartimiento para notebook, bolsillo para zapatillas y correas acolchadas. Resistente al agua.",
+      "descripcion_corta": "Mochila 25L con compartimiento notebook.",
+      "precio": 32990,
+      "stock": 90,
+      "categoria": "accesorios",
+      "tallas": ["M"],
+      "colores": ["negro", "gris", "azul"],
+      "imagen_url": "https://via.placeholder.com/800x800/6b7280/ffffff?text=Mochila+25L"
+    },
+    {
+      "sku": "RDCL-ACC-002",
+      "nombre": "Gorro Running Transpirable",
+      "descripcion": "Gorro de running con tela transpirable y banda absorbente. Ajuste regulable y proteccion UV.",
+      "descripcion_corta": "Gorro transpirable con proteccion UV.",
+      "precio": 9990,
+      "stock": 300,
+      "categoria": "accesorios",
+      "tallas": ["M"],
+      "colores": ["negro", "blanco", "rojo", "azul"],
+      "imagen_url": "https://via.placeholder.com/800x800/e63946/ffffff?text=Gorro+UV"
+    },
+    {
+      "sku": "RDCL-ACC-003",
+      "nombre": "Botella Termica 750ml",
+      "descripcion": "Botella termica de acero inoxidable de 750ml. Mantiene bebidas frias hasta 24hrs y calientes hasta 12hrs. Libre de BPA.",
+      "descripcion_corta": "Botella termica acero 750ml.",
+      "precio": 14990,
+      "stock": 250,
+      "categoria": "accesorios",
+      "tallas": ["M"],
+      "colores": ["negro", "blanco", "rojo"],
+      "imagen_url": "https://via.placeholder.com/800x800/111111/ffffff?text=Botella+750ml"
+    },
+    {
+      "sku": "RDCL-MUJ-001",
+      "nombre": "Top Deportivo Alto Impacto",
+      "descripcion": "Top deportivo de alto impacto para entrenamiento intenso. Soporte firme con espalda cruzada y tela anti-humedad.",
+      "descripcion_corta": "Top alto impacto con espalda cruzada.",
+      "precio": 21990,
+      "stock": 110,
+      "categoria": "mujer",
+      "tallas": ["S", "M", "L", "XL"],
+      "colores": ["negro", "rojo", "verde", "blanco"],
+      "imagen_url": "https://via.placeholder.com/800x800/e63946/ffffff?text=Top+Deportivo"
+    },
+    {
+      "sku": "RDCL-POL-003",
+      "nombre": "Polera Oversize Urban",
+      "descripcion": "Polera oversize de algodon premium con diseño urbano. Perfecta para el despues del entrenamiento o uso casual.",
+      "descripcion_corta": "Polera oversize casual de algodon premium.",
+      "precio": 27990,
+      "precio_oferta": 22990,
+      "stock": 95,
+      "categoria": "poleras",
+      "tallas": ["S", "M", "L", "XL", "XXL"],
+      "colores": ["negro", "blanco", "gris", "verde"],
+      "imagen_url": "https://via.placeholder.com/800x800/16a34a/ffffff?text=Oversize+Urban"
+    }
+  ]
+}
